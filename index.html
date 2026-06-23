@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Fatima</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    <!-- فونت‌های زیبا و لاکچری -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Vazirmatn:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            background: linear-gradient(145deg, #0F0F0F, #1a1a1a);
+            color: #F5F5F5;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; overflow: hidden; position: relative;
+        }
+        .container { padding: 20px; width: 90%; max-width: 400px; z-index: 2; }
+        
+        /* فونت دست‌نویس برای عناوین انگلیسی و عاشقانه */
+        h1 { 
+            color: #FFD700; 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 42px; 
+            margin-bottom: 15px; 
+            text-shadow: 0 0 15px rgba(255,215,0,0.4); 
+        }
+        p { font-size: 18px; line-height: 1.6; color: #Dcdcdc; margin-bottom: 30px; font-weight: 300; }
+        
+        .btn {
+            background-color: #B76E79; color: white; border: none;
+            padding: 15px 40px; font-size: 20px; border-radius: 30px;
+            cursor: pointer; font-weight: 500; transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(183, 110, 121, 0.4);
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        .btn:hover { transform: scale(1.05); }
+        
+        .gold-btn { 
+            background-color: #FFD700; color: #0F0F0F; 
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4); 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .hidden-section { display: none; animation: fadeIn 1s ease-in-out; }
+        .footer { position: absolute; bottom: 20px; width: 100%; color: #808080; font-size: 14px; text-align: center; z-index: 2; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .buttons-row { display: flex; gap: 20px; justify-content: center; margin-top: 20px; position: relative; height: 60px; }
+        #btnNo { position: absolute; left: 30%; transition: all 0.2s; font-family: 'Dancing Script', cursive; font-size: 24px; font-weight: 700;}
+
+        /* استایل صفحه نهایی (وقتی Yes می‌زند) */
+        #finalSection {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #1a1a1a, #000);
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 3; animation: fadeIn 1.5s ease-in-out;
+        }
+        .heart {
+            font-size: 80px; animation: beat 1s infinite alternate;
+        }
+        @keyframes beat {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- بخش اول -->
+    <div class="container" id="mainSection">
+        <h1>Hi Fatima</h1>
+        <p>یک سورپرایز کوچیک از طرف من برای تو.</p>
+        <button class="btn" onclick="showSurprise()">کلیک کن عزیزم</button>
+    </div>
+
+    <!-- بخش سورپرایز -->
+    <div class="container hidden-section" id="surpriseSection">
+        <h1>My Dearest</h1>
+        <p>تو زیباترین اتفاق زندگی منی.<br>حاضری صاحب قلب من باشی؟</p>
+        <div class="buttons-row">
+            <button class="btn gold-btn" onclick="sayYes()">Yes</button>
+            <button class="btn" id="btnNo" onclick="runAway(event)">No</button>
+        </div>
+    </div>
+
+    <!-- صفحه نهایی وقتی Yes را می‌زند -->
+    <div id="finalSection">
+        <div class="heart">❤️</div>
+        <h1 style="font-size: 36px; margin-top: 20px;">Forever Yours</h1>
+        <p style="font-size: 20px; padding: 0 20px;">هر روز بیشتر از دیروز دوستت دارم<br>خوش اومدی به قلبم</p>
+    </div>
+
+    <div class="footer">طراحی و توسعه: سعید محمدی</div>
+
+    <script>
+        function showSurprise() {
+            document.getElementById('mainSection').style.display = 'none';
+            document.getElementById('surpriseSection').style.display = 'block';
+        }
+        
+        function sayYes() {
+            // مخفی کردن صفحه سورپرایز و نمایش صفحه نهایی عاشقانه
+            document.getElementById('surpriseSection').style.display = 'none';
+            document.getElementById('finalSection').style.display = 'flex';
+        }
+        
+        function runAway(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnNo');
+            // جابجایی تصادفی دکمه No
+            const randomX = Math.floor(Math.random() * 200) - 100;
+            const randomY = Math.floor(Math.random() * 100) - 50;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+    </script>
+</body>
+</html>
